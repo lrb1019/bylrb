@@ -346,6 +346,7 @@
     let alphaMul = 1;
     let cx = width * 0.5;
     let cy = height * 0.44;
+    if (!collapsing) window.__BYLRB_CORE = { x: cx, y: cy };
 
     if (collapsing) {
       collapseProgress = Math.min(1, collapseProgress + 0.042);
@@ -355,6 +356,9 @@
       cx = cx + (collapseTarget.x - cx) * ease * 0.72;
       cy = cy + (collapseTarget.y - cy) * ease * 0.72;
       if (collapseProgress >= 1 && collapseUrl) {
+        try {
+          sessionStorage.setItem("bylrb_jump", JSON.stringify({ x: collapseTarget.x, y: collapseTarget.y, ts: Date.now() }));
+        } catch (_) {}
         window.location.href = collapseUrl;
         return;
       }

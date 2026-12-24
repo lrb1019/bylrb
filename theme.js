@@ -81,34 +81,26 @@
   }
 
   function loadMode() {
-    try {
-      const saved = localStorage.getItem(MODE_KEY);
-      if (saved === "light" || saved === "dark") return saved;
-    } catch (_) {}
+    try { localStorage.removeItem(MODE_KEY); } catch (_) {}
     return "dark";
   }
 
   function getInkRgb() {
-    return document.documentElement.dataset.mode === "light" ? "17, 19, 24" : "244, 245, 247";
+    return "244, 245, 247";
   }
 
-  function applyMode(mode, notify = true) {
-    const next = mode === "light" ? "light" : "dark";
-    document.documentElement.dataset.mode = next;
-    try { localStorage.setItem(MODE_KEY, next); } catch (_) {}
-    const curId = document.documentElement.dataset.element || (themes[0] && themes[0].id);
-    if (curId) applyTheme(curId, false);
-    document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
-      const langDict = I18N[loadLang()] || I18N["zh-CN"];
-      btn.textContent = next === "light" ? langDict.modeDark : langDict.modeLight;
-      btn.removeAttribute("title");
-      btn.classList.toggle("is-light", next === "light");
-    });
+  function applyMode(_mode, notify = true) {
+    document.documentElement.dataset.mode = "dark";
+    try { localStorage.removeItem(MODE_KEY); } catch (_) {}
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(KEY); } catch (_) {}
+    const curId = document.documentElement.dataset.element || savedTheme || (themes[0] && themes[0].id);
+    if (curId && themes.some((x) => x.id === curId)) applyTheme(curId, false);
     if (notify) {
-      window.dispatchEvent(new CustomEvent("periodic:mode", { detail: next }));
+      window.dispatchEvent(new CustomEvent("periodic:mode", { detail: "dark" }));
       window.dispatchEvent(new CustomEvent("periodic:theme", { detail: getTheme(curId) }));
     }
-    return next;
+    return "dark";
   }
 
   const I18N = {
@@ -204,9 +196,9 @@
       en: { name: "Argon", poem: "Silent company, untouched by dust.", essay: "Resting quietly as one percent of the air, unreactive and unhurried.\nEighteen electrons fill three calm shells like a cool blue lamp.\nLasting order rarely needs to raise its voice." }
     },
     silver: {
-      "zh-CN": { name: "银", poem: "如镜映星，冷冽澄明。", essay: "它是最能反射光的金属，也是暗房里记录瞬间的底片灵魂。\n47 颗电子正好排成 K 到 O 五层壳层，不多不少，每层恰好点亮一个板块。\n安静地转动，各自安其位。" },
-      "zh-TW": { name: "銀", poem: "如鏡映星，冷冽澄明。", essay: "它是最能反射光的金屬，也是暗房裡記錄瞬間的底片靈魂。\n47 顆電子正好排成 K 到 O 五層殼層，不多不少，每層恰好點亮一個板塊。\n安靜地轉動，各自安其位。" },
-      en: { name: "Silver", poem: "Mirror to starlight, cool and clear.", essay: "The brightest reflector among metals, and the quiet soul of darkroom film.\nForty-seven electrons form five shells from K to O, one section glowing in each.\nTurning calmly, each in its place." }
+      "zh-CN": { name: "银", poem: "如镜映星，冷冽澄明。", essay: "它是最能反射光的金属，也是暗房里留住瞬间的底片灵魂。\n四十七颗电子层层舒展，像一面安静而澄澈的冷镜。\n凡经过的光，都在这里留下一瞬倒影。" },
+      "zh-TW": { name: "銀", poem: "如鏡映星，冷冽澄明。", essay: "它是最能反射光的金屬，也是暗房裡留住瞬間的底片靈魂。\n四十七顆電子層層舒展，像一面安靜而澄澈的冷鏡。\n凡經過的光，都在這裡留下一瞬倒影。" },
+      en: { name: "Silver", poem: "Mirror to starlight, cool and clear.", essay: "The brightest reflector among metals, and the quiet soul of darkroom film.\nForty-seven electrons unfold like a calm, lucid mirror.\nEvery passing ray leaves a fleeting reflection here." }
     },
     nickel: {
       "zh-CN": { name: "镍", poem: "玉色沉静，久历不锈。", essay: "它是溶于水时泛出翡翠青绿的过渡金属，也是耐腐蚀合金里的骨力。\n28 颗电子分成四层排布，稳固又带着一点清冽生机。\n把那些想长久留存的思绪，放在这抹青色里。" },
@@ -497,8 +489,6 @@
         <div class="orb-lang-switch" aria-label="切换语言">
           ${LANG_ORDER.map((code) => `<button type="button" class="orb-lang-btn" data-lang-btn="${code}">${I18N[code].short}</button>`).join("")}
         </div>
-        <span class="orb-nav-sep" aria-hidden="true"></span>
-        <button type="button" class="orb-mode-btn" data-mode-btn aria-label="切换明暗皮肤">◐ 亮</button>
       </nav>
       <div class="orb-preview-shelf" id="orbPreviewShelf" hidden>
         <div class="orb-preview-inner">
@@ -594,17 +584,17 @@
     FONTS
   };
 
+  loadTheme();
   applyMode(loadMode(), false);
   applyFont(loadFont());
-  loadTheme();
   document.addEventListener("DOMContentLoaded", () => {
     renderThemeChips(document.getElementById("menuThemePicker"));
     const curtain = renderElementCurtain();
     const orbNav = renderOrbNav();
-    applyLang(loadLang());
+    const cur = loadTheme();
     applyMode(loadMode(), false);
     applyFont(loadFont());
-    const cur = loadTheme();
+    applyLang(loadLang());
     if (cur && curtain._showEssay) curtain._showEssay(cur.id);
 
     const badgeBtn = document.getElementById("elBadgeBtn");
