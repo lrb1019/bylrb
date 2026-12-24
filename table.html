@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元素周期表 · Table — Bylrb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./elements.css" />
+</head>
+<body>
+  <div class="lattice-bg" aria-hidden="true"></div>
+
+  <header class="sub-header">
+    <div class="header-left">
+      <a class="brand" href="./index.html">Bylrb</a>
+      <button class="el-badge" id="elBadgeBtn" type="button" title="点击切换元素主题">
+        <span class="el-badge-z" id="elBadgeZ">6</span>
+        <span class="el-badge-sym" id="elBadgeSym">C</span>
+        <span class="el-badge-name" id="elBadgeName">碳</span>
+      </button>
+    </div>
+    <button class="menu-orb" id="menuBtn" type="button" aria-label="打开索引菜单" aria-expanded="false">
+      <span class="menu-orb-ring"></span>
+      <span class="menu-orb-dot"></span>
+    </button>
+  </header>
+
+  <main class="page-wrap">
+    <div class="title-row">
+      <span class="title-sym">Pt</span>
+      <h1 class="title-zh">周期表</h1>
+      <span class="title-en">Periodic Table</span>
+    </div>
+    <p class="page-sub">全站每一条内容都有序数、缩写与所属族。点击上方筛选族可高亮对应元素，点击任意格子展开档案卡。</p>
+
+    <div class="filter-bar" id="familyFilterBar"></div>
+    <div class="periodic-scroll">
+      <div class="periodic-grid" id="periodicGrid"></div>
+    </div>
+  </main>
+
+  <div class="inspector-backdrop" id="inspectorBackdrop" hidden></div>
+  <aside class="inspector" id="inspector" role="dialog" aria-modal="true" hidden>
+    <div class="inspector-top">
+      <span class="row-code">ELEMENT INSPECTOR</span>
+      <button class="inspector-close" id="inspectorClose" type="button">关闭</button>
+    </div>
+    <div class="inspector-card">
+      <div class="ins-z" id="insZ">01</div>
+      <div class="ins-sym" id="insSym">By</div>
+      <h2 class="ins-name" id="insName">Bylrb</h2>
+    </div>
+    <div>
+      <div class="ins-row"><span>所属族</span><span id="insFamily">核心档案</span></div>
+      <div class="ins-row"><span>当前状态</span><span id="insState">基态 · 稳定</span></div>
+      <div class="ins-row"><span>索引标签</span><span id="insMeta">核心档案</span></div>
+    </div>
+    <p class="ins-summary" id="insSummary"></p>
+    <a class="ins-cta" id="insCta" href="./about.html" hidden>进入对应页面 →</a>
+  </aside>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-inner">
+      <p class="menu-eyebrow">PERIODIC INDEX</p>
+      <ul class="menu-list">
+        <li><a href="./table.html"><span class="m-left"><span class="m-sym">Pt</span><span class="m-zh">元素周期表（总览）</span></span><span class="m-en">TABLE</span></a></li>
+        <li><a href="./notes.html"><span class="m-left"><span class="m-sym">Nt</span><span class="m-zh">手记</span></span><span class="m-en">NOTES</span></a></li>
+        <li><a href="./moments.html"><span class="m-left"><span class="m-sym">Mm</span><span class="m-zh">瞬态</span></span><span class="m-en">MOMENTS</span></a></li>
+        <li><a href="./works.html"><span class="m-left"><span class="m-sym">Wk</span><span class="m-zh">作品</span></span><span class="m-en">WORKS</span></a></li>
+        <li><a href="./collection.html"><span class="m-left"><span class="m-sym">Cl</span><span class="m-zh">收藏</span></span><span class="m-en">COLLECTION</span></a></li>
+        <li><a href="./about.html"><span class="m-left"><span class="m-sym">By</span><span class="m-zh">档案</span></span><span class="m-en">ABOUT</span></a></li>
+      </ul>
+      <div class="menu-theme-row">
+        <span class="menu-theme-label">元素主题</span>
+        <div class="theme-picker" id="menuThemePicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./theme.js"></script>
+  <script src="./elements.js"></script>
+</body>
+</html>

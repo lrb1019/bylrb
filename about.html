@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于 · About — Bylrb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./elements.css?v=16" />
+</head>
+<body class="af-body">
+  <canvas id="afCanvas" class="af-sky" aria-hidden="true"></canvas>
+
+  <header class="sub-header af-sub-header">
+    <div class="header-left">
+      <a class="brand" href="./index.html">Bylrb</a>
+      <button class="el-badge el-badge--quiet" id="elBadgeBtn" type="button" aria-label="切换元素主题">
+        <span class="el-badge-name" id="elBadgeName">碳</span>
+      </button>
+    </div>
+    <button class="menu-orb" id="menuBtn" type="button" aria-label="打开索引菜单" aria-expanded="false">
+      <span class="menu-orb-ring"></span>
+      <span class="menu-orb-dot"></span>
+    </button>
+  </header>
+
+  <aside class="af-meter" aria-hidden="true">
+    <div class="af-meter-head">
+      <span class="af-meter-label" id="afMeterLabel">能级</span>
+      <span class="af-meter-val" id="afMeterVal">13.6 eV · n=5.0</span>
+    </div>
+    <div class="af-meter-track">
+      <span class="af-meter-dot" id="afMeterDot"></span>
+    </div>
+  </aside>
+
+  <main class="af" id="afPage">
+    <section class="af-top">
+      <p class="af-kick"><span data-af="kick">关于</span> <em>Bylrb</em></p>
+      <h1><span data-af="title">归于基态</span><span class="af-dot">.</span></h1>
+      <p class="af-hint" data-af="hint">向下滚动 · 开始跃迁</p>
+    </section>
+
+    <section class="af-ch af-ch--left">
+      <span class="af-tag" data-af="ch1Tag">01 · 激发态</span>
+      <h2 class="af-ch-title" data-af="ch1Title">好奇与探索</h2>
+      <p class="af-ch-sub" data-af="ch1Sub">为什么折腾这个站</p>
+      <p class="af-ch-body" data-af="ch1Body">喜欢拆解真正有意思的作品和网站，从星系看到元素周期表，想明白背后的秩序，再动手做属于自己的版本。</p>
+    </section>
+
+    <section class="af-ch af-ch--right">
+      <span class="af-tag" data-af="ch2Tag">02 · 跃迁中</span>
+      <h2 class="af-ch-title" data-af="ch2Title">正在做的事</h2>
+      <p class="af-ch-sub" data-af="ch2Sub">Bylrb · 持续生长</p>
+      <p class="af-ch-body" data-af="ch2Body">打磨这套元素周期个人站——让首页保持安静克制，让每个板块拥有专属的物理隐喻，之后慢慢填入真实的文章与实验作品。</p>
+    </section>
+
+    <section class="af-ch af-ch--wide">
+      <span class="af-bg-num" aria-hidden="true">03</span>
+      <span class="af-tag" data-af="ch3Tag">03 · 稳态偏好</span>
+      <h2 class="af-ch-title" data-af="ch3Title">握在手里的</h2>
+      <p class="af-ch-sub" data-af="ch3Sub">简洁 · 秩序 · 可生长</p>
+      <p class="af-ch-body" data-af="ch3Body">不堆砌多余的按钮与装饰框，让动效只服务于状态变化和空间感。好的结构，越素净越耐看。</p>
+    </section>
+
+    <section class="af-land" id="afLand">
+      <h2><span data-af="landTitle">就此落下</span><span class="af-dot">.</span></h2>
+      <p data-af="landSub">在基态里，继续保持好奇。</p>
+    </section>
+
+    <section class="af-core" id="afCore">
+      <blockquote>Stay hungry, stay curious.</blockquote>
+      <cite data-af="coreSub">还没写完的故事，留在下一条轨道。</cite>
+    </section>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-inner">
+      <p class="menu-eyebrow">INDEX</p>
+      <ul class="menu-list">
+        <li><a href="./notes.html"><span class="m-left"><span class="m-zh">手记</span></span><span class="m-en">NOTES</span></a></li>
+        <li><a href="./moments.html"><span class="m-left"><span class="m-zh">瞬态</span></span><span class="m-en">MOMENTS</span></a></li>
+        <li><a href="./works.html"><span class="m-left"><span class="m-zh">作品</span></span><span class="m-en">WORKS</span></a></li>
+        <li><a href="./collection.html"><span class="m-left"><span class="m-zh">收藏</span></span><span class="m-en">COLLECTION</span></a></li>
+        <li><a href="./about.html"><span class="m-left"><span class="m-zh">关于</span></span><span class="m-en">ABOUT</span></a></li>
+      </ul>
+      <div class="menu-theme-row">
+        <span class="menu-theme-label">元素主题</span>
+        <div class="theme-picker" id="menuThemePicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=12"></script>
+  <script src="./theme.js?v=14"></script>
+  <script src="./about.js?v=2"></script>
+</body>
+</html>

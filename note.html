@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阅读 — Bylrb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./elements.css?v=16" />
+</head>
+<body>
+  <header class="sub-header">
+    <div class="header-left">
+      <a class="brand" href="./index.html">Bylrb</a>
+      <button class="el-badge el-badge--quiet" id="elBadgeBtn" type="button" aria-label="切换元素主题">
+        <span class="el-badge-name" id="elBadgeName">碳</span>
+      </button>
+    </div>
+    <button class="menu-orb" id="menuBtn" type="button" aria-label="打开索引菜单" aria-expanded="false">
+      <span class="menu-orb-ring"></span>
+      <span class="menu-orb-dot"></span>
+    </button>
+  </header>
+
+  <main class="page-wrap reading-layout reading-clean">
+    <div>
+      <a class="back-link" href="./notes.html">← 手记</a>
+      <article id="articleView"></article>
+      <nav class="article-pager" id="articlePager" aria-label="上下篇导航"></nav>
+    </div>
+
+    <aside class="reading-side" aria-label="文章工具">
+      <div class="side-panel side-panel--plain">
+        <p class="side-label">目录</p>
+        <nav class="toc-list" id="tocList"></nav>
+      </div>
+      <div class="side-controls-quiet">
+        <div class="quiet-font-block">
+          <span class="quiet-kicker">字体</span>
+          <div class="quiet-font-grid" id="noteFontGrid"></div>
+        </div>
+        <div class="quiet-row">
+          <span class="quiet-kicker">字号</span>
+          <span class="quiet-font-step">
+            <button type="button" class="quiet-btn" id="fontDown" aria-label="减小字号">−</button>
+            <span id="fontVal">16</span>
+            <button type="button" class="quiet-btn" id="fontUp" aria-label="增大字号">+</button>
+          </span>
+        </div>
+        <button type="button" class="quiet-btn quiet-top" id="backTopBtn">↑ 回到顶部</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-inner">
+      <p class="menu-eyebrow">INDEX</p>
+      <ul class="menu-list">
+        <li><a href="./notes.html"><span class="m-left"><span class="m-zh">手记</span></span><span class="m-en">NOTES</span></a></li>
+        <li><a href="./moments.html"><span class="m-left"><span class="m-zh">瞬态</span></span><span class="m-en">MOMENTS</span></a></li>
+        <li><a href="./works.html"><span class="m-left"><span class="m-zh">作品</span></span><span class="m-en">WORKS</span></a></li>
+        <li><a href="./collection.html"><span class="m-left"><span class="m-zh">收藏</span></span><span class="m-en">COLLECTION</span></a></li>
+        <li><a href="./about.html"><span class="m-left"><span class="m-zh">关于</span></span><span class="m-en">ABOUT</span></a></li>
+      </ul>
+      <div class="menu-theme-row">
+        <span class="menu-theme-label">元素主题</span>
+        <div class="theme-picker" id="menuThemePicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=12"></script>
+  <script src="./theme.js?v=14"></script>
+  <script src="./elements.js?v=12"></script>
+</body>
+</html>

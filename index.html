@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bylrb · 元素周期站</title>
+  <meta name="description" content="Bylrb 的个人元素周期表 — 微观原子轨道与宏观元素矩阵。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=21" />
+</head>
+<body>
+  <canvas id="atomCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="./index.html">Bylrb</a>
+      <button class="el-badge el-badge--quiet" id="elBadgeBtn" type="button" aria-label="切换元素主题">
+        <span class="el-badge-name" id="elBadgeName">碳</span>
+      </button>
+    </div>
+    <button class="menu-orb" id="menuBtn" type="button" aria-label="打开索引菜单" aria-expanded="false" aria-controls="menuOverlay">
+      <span class="menu-orb-ring"></span>
+      <span class="menu-orb-dot"></span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <nav class="orbital-labels" id="orbitalLabels" aria-label="原子轨道板块导航"></nav>
+
+    <section class="focus-card" id="focusCard" aria-live="polite">
+      <div class="focus-symbol-row">
+        <span class="focus-symbol" id="focusSymbol">Nt</span>
+        <h1 class="focus-zh" id="focusZh">手记</h1>
+        <span class="focus-en" id="focusEn">NOTES</span>
+      </div>
+      <p class="focus-desc" id="focusDesc">特征光谱般的实验记录、方法思考与随笔</p>
+      <div class="focus-meta">
+        <span id="focusCount">3 篇手记</span>
+        <span aria-hidden="true">·</span>
+        <button class="focus-enter" id="focusEnterBtn" type="button">
+          进入 <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="全站索引" hidden>
+    <div class="menu-inner">
+      <p class="menu-eyebrow">PERIODIC INDEX</p>
+      <ul class="menu-list">
+        <li><a href="./notes.html"><span class="m-left"><span class="m-sym">Nt</span><span class="m-zh">手记</span></span><span class="m-en">NOTES</span></a></li>
+        <li><a href="./moments.html"><span class="m-left"><span class="m-sym">Mm</span><span class="m-zh">瞬态</span></span><span class="m-en">MOMENTS</span></a></li>
+        <li><a href="./works.html"><span class="m-left"><span class="m-sym">Wk</span><span class="m-zh">作品</span></span><span class="m-en">WORKS</span></a></li>
+        <li><a href="./collection.html"><span class="m-left"><span class="m-sym">Cl</span><span class="m-zh">收藏</span></span><span class="m-en">COLLECTION</span></a></li>
+        <li><a href="./about.html"><span class="m-left"><span class="m-sym">By</span><span class="m-zh">档案</span></span><span class="m-en">ABOUT</span></a></li>
+      </ul>
+      <div class="menu-theme-row">
+        <span class="menu-theme-label">元素主题</span>
+        <div class="theme-picker" id="menuThemePicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=12"></script>
+  <script src="./theme.js?v=14"></script>
+  <script src="./atom.js?v=16"></script>
+</body>
+</html>

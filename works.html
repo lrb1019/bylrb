@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品 · Works — Bylrb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./elements.css?v=16" />
+</head>
+<body class="wk-body">
+  <header class="sub-header wk-sub-header">
+    <div class="header-left">
+      <a class="brand" href="./index.html">Bylrb</a>
+      <button class="el-badge el-badge--quiet" id="elBadgeBtn" type="button" aria-label="切换元素主题">
+        <span class="el-badge-name" id="elBadgeName">碳</span>
+      </button>
+    </div>
+    <button class="menu-orb" id="menuBtn" type="button" aria-label="打开索引菜单" aria-expanded="false">
+      <span class="menu-orb-ring"></span>
+      <span class="menu-orb-dot"></span>
+    </button>
+  </header>
+
+  <main class="wk" id="wkPage">
+    <header class="wk-head">
+      <div class="wk-title">
+        <h1 id="wkTitle">作品</h1>
+        <span class="wk-latin" id="wkLatin">Works</span>
+      </div>
+      <p id="wkSub">从基态出发，沿时间向外键合成的一条螺旋。</p>
+    </header>
+
+    <div class="wk-spiral" id="wkSpiral">
+      <canvas id="wkCanvas" aria-hidden="true"></canvas>
+      <ol class="wk-labels" id="wkLabels"></ol>
+      <ul class="wk-legend" id="wkLegend"></ul>
+    </div>
+  </main>
+
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-inner">
+      <p class="menu-eyebrow">INDEX</p>
+      <ul class="menu-list">
+        <li><a href="./notes.html"><span class="m-left"><span class="m-zh">手记</span></span><span class="m-en">NOTES</span></a></li>
+        <li><a href="./moments.html"><span class="m-left"><span class="m-zh">瞬态</span></span><span class="m-en">MOMENTS</span></a></li>
+        <li><a href="./works.html"><span class="m-left"><span class="m-zh">作品</span></span><span class="m-en">WORKS</span></a></li>
+        <li><a href="./collection.html"><span class="m-left"><span class="m-zh">收藏</span></span><span class="m-en">COLLECTION</span></a></li>
+        <li><a href="./about.html"><span class="m-left"><span class="m-zh">关于</span></span><span class="m-en">ABOUT</span></a></li>
+      </ul>
+      <div class="menu-theme-row">
+        <span class="menu-theme-label">元素主题</span>
+        <div class="theme-picker" id="menuThemePicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=12"></script>
+  <script src="./theme.js?v=14"></script>
+  <script src="./works.js?v=2"></script>
+</body>
+</html>
