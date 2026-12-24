@@ -2166,6 +2166,10 @@ html[data-mode="light"] .orb-preview-shelf {
   letter-spacing: 0.03em;
   color: var(--ink);
   transition: color 0.2s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 6px 10px 6px 2px;
+  margin-top: -6px;
 }
 
 .cx-name.is-active {
@@ -2238,14 +2242,16 @@ html[data-mode="light"] .orb-preview-shelf {
 }
 
 .cx-scope-card {
-  width: 248px;
-  padding: 14px 16px;
+  width: 262px;
+  padding: 15px 17px;
   margin-left: 18px;
   transform: translateY(-50%);
-  background: rgba(12, 12, 15, 0.86);
-  border: 1px solid rgba(var(--accent-rgb), 0.28);
-  border-radius: 8px;
-  backdrop-filter: blur(10px);
+  background: rgba(10, 11, 14, 0.96);
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
 }
 
 .cx-scope.is-left .cx-scope-card {

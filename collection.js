@@ -22,7 +22,7 @@
   let INK = "244, 245, 247";
   const MIN_EXP = 0;   // 原子核近景
   const MAX_EXP = 3.2; // 宏观星云
-  const NEAR_PX = 28;
+  const NEAR_PX = 44;
   const DIVE_MS = 1350;
 
   const I18N_CX = {
@@ -150,11 +150,21 @@
     };
   });
 
-  // 为真实标本创建常显的极简名字标牌
-  specimens.forEach((sp) => {
+  // 为真实标本创建可点击/悬浮的极简名字标牌
+  specimens.forEach((sp, i) => {
     const el = document.createElement("span");
     el.className = "cx-name";
     el.textContent = sp.item.title;
+    el.addEventListener("pointerenter", () => {
+      hoverLabelIdx = i;
+    });
+    el.addEventListener("pointerleave", () => {
+      if (hoverLabelIdx === i) hoverLabelIdx = -1;
+    });
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (sp.item.url) window.open(sp.item.url, "_blank", "noopener,noreferrer");
+    });
     marksLayer.appendChild(el);
     sp.el = el;
   });
@@ -209,14 +219,32 @@
     return base * Math.pow(10, (logR - viewExp) * 0.68);
   }
 
-  // ── 指针 & 悬浮详情框 ──
+  // ── 指针 & 悬浮详情框（鼠标移入卡片锁定不跑、整卡可点击跳转） ──
   let pointer = null;
   let hoveredIdx = -1;
+  let hoverLabelIdx = -1;
+  let hoverScope = false;
+  let lockedIdx = -1;
   let pinnedIdx = -1;
   let targetExp = 0.38;
   let currentExp = 1.4; // 进页俯冲起始位置
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) currentExp = 0.38;
+
+  scope.addEventListener("pointerenter", () => {
+    hoverScope = true;
+  });
+  scope.addEventListener("pointerleave", () => {
+    hoverScope = false;
+    lockedIdx = -1;
+  });
+  scope.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const idx = lockedIdx >= 0 ? lockedIdx : (hoveredIdx >= 0 ? hoveredIdx : pinnedIdx);
+    if (idx >= 0 && specimens[idx] && specimens[idx].item.url) {
+      window.open(specimens[idx].item.url, "_blank", "noopener,noreferrer");
+    }
+  });
 
   window.addEventListener("pointermove", (e) => {
     pointer = [e.clientX, e.clientY];
@@ -240,31 +268,39 @@
     }
   });
 
+  let lastScopeIdx = -1;
   function updateScope(idx, sx, sy) {
     const sp = specimens[idx];
     if (!sp) return hideScope();
-    const d = langPack();
-    const c = sp.item;
-    scope.innerHTML = `
-      <div class="cx-scope-card">
-        <div class="cx-scope-cat">${c.category || ""}</div>
-        <div class="cx-scope-title">${c.title || ""}</div>
-        <p class="cx-scope-note">${c.note || ""}</p>
-        <div class="cx-scope-meta">
-          <span>${c.meta || ""}</span>
-          ${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer">${d.open}</a>` : ""}
+    // 只有切换了目标标本时才更新 DOM 内容，防止重绘导致点击丢失
+    if (lastScopeIdx !== idx) {
+      lastScopeIdx = idx;
+      const d = langPack();
+      const c = sp.item;
+      scope.innerHTML = `
+        <div class="cx-scope-card">
+          <div class="cx-scope-cat">${c.category || ""}</div>
+          <div class="cx-scope-title">${c.title || ""}</div>
+          <p class="cx-scope-note">${c.note || ""}</p>
+          <div class="cx-scope-meta">
+            <span>${c.meta || ""}</span>
+            ${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer">${d.open}</a>` : ""}
+          </div>
         </div>
-      </div>
-    `;
-    const flipLeft = sx > window.innerWidth - 320;
-    scope.classList.toggle("is-left", flipLeft);
-    const clampedY = Math.max(100, Math.min(window.innerHeight - 100, sy));
-    scope.style.transform = `translate(${sx.toFixed(1)}px, ${clampedY.toFixed(1)}px)`;
+      `;
+    }
+    if (!hoverScope) {
+      const flipLeft = sx > window.innerWidth - 320;
+      scope.classList.toggle("is-left", flipLeft);
+      const clampedY = Math.max(100, Math.min(window.innerHeight - 100, sy));
+      scope.style.transform = `translate(${sx.toFixed(1)}px, ${clampedY.toFixed(1)}px)`;
+    }
     scope.classList.add("is-on");
   }
 
   function hideScope() {
     scope.classList.remove("is-on");
+    lastScopeIdx = -1;
   }
 
   function onScroll() {
@@ -417,8 +453,16 @@
       return { sp, r, px, py, onScreen };
     });
 
-    hoveredIdx = near;
-    cv.style.cursor = near >= 0 ? "pointer" : "default";
+    if (hoverScope && lockedIdx >= 0) {
+      hoveredIdx = lockedIdx;
+    } else if (hoverLabelIdx >= 0) {
+      hoveredIdx = hoverLabelIdx;
+      lockedIdx = hoverLabelIdx;
+    } else {
+      hoveredIdx = near;
+      if (near >= 0) lockedIdx = near;
+    }
+    cv.style.cursor = hoveredIdx >= 0 ? "pointer" : "default";
 
     projected.forEach((p, i) => {
       const { sp, r, px, py, onScreen } = p;
@@ -461,7 +505,7 @@
       }
     });
 
-    const activeShow = hoveredIdx >= 0 ? hoveredIdx : pinnedIdx;
+    const activeShow = hoverScope && lockedIdx >= 0 ? lockedIdx : (hoveredIdx >= 0 ? hoveredIdx : pinnedIdx);
     if (activeShow >= 0 && projected[activeShow]) {
       const p = projected[activeShow];
       updateScope(activeShow, p.px, p.py);

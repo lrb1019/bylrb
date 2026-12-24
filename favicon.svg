@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0b0c10"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#c8a96e" stroke-opacity="0.22" stroke-width="1"/>
   <g transform="translate(32 32)">
-    <ellipse rx="21" ry="9" transform="rotate(-32)" stroke="#e4e6ec" stroke-opacity="0.45" stroke-width="1.6"/>
-    <ellipse rx="21" ry="9" transform="rotate(32)" stroke="#e4e6ec" stroke-opacity="0.45" stroke-width="1.6"/>
-    <circle r="4.2" fill="#c8a96e"/>
-    <circle cx="17.2" cy="-10.8" r="2.8" fill="#c8a96e"/>
-    <circle cx="17.2" cy="-10.8" r="5.2" fill="#c8a96e" fill-opacity="0.24"/>
-    <circle cx="-17.8" cy="-8.2" r="1.9" fill="#e4e6ec" fill-opacity="0.72"/>
+    <!-- 中心实心亮白原子核 -->
+    <circle r="4.2" fill="#f2f3f5"/>
+    <!-- 3 层精致同心壳层断弧：统一在右上方向切开跃迁通道 -->
+    <path d="M 10.6 -10.6 A 15 15 0 1 1 -10.6 -10.6" transform="rotate(-118)" stroke="#f2f3f5" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 17 -17 A 24 24 0 1 1 -17 -17" transform="rotate(-118)" stroke="#f2f3f5" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.88"/>
+    <!-- 最外层余韵细弧 -->
+    <path d="M -24 -18 A 30 30 0 0 0 14 26.5" stroke="#f2f3f5" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.48"/>
+    <!-- 沿右上切口跃迁而出的亮金电子 -->
+    <circle cx="20.5" cy="-19.5" r="6.2" fill="#f5cc74"/>
   </g>
 </svg>
