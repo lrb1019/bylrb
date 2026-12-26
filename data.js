@@ -53,8 +53,8 @@ window.PERIODIC_DATA = {
       bindings: { about: [0, 0], notes: [1, 2], moments: [2, 4], collection: [2, 13], works: [3, 0] },
       bg: "#0a0807",
       bgCore: "#1c130f",
-      accent: "#d97d54",
-      accentRgb: "217, 125, 84"
+      accent: "#e0823d",
+      accentRgb: "224, 130, 61"
     },
     {
       id: "argon",
@@ -183,8 +183,8 @@ window.PERIODIC_DATA = {
       bindings: { about: [0, 0], notes: [1, 1], moments: [2, 8], collection: [3, 4], works: [4, 0] },
       bg: "#0b0708",
       bgCore: "#1c1113",
-      accent: "#e8797a",
-      accentRgb: "232, 121, 122"
+      accent: "#e84878",
+      accentRgb: "232, 72, 120"
     }
   ],
 

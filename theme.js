@@ -274,17 +274,34 @@
     return themes.find((t) => t.id === id) || themes[0];
   }
 
+  // 彩蛋：根据当前元素主题实时更新浏览器标签页图标（C-4 特征发射光谱圆盘 + 跃迁电子）
+  function updateFavicon(accent) {
+    const color = accent || "#c8a96e";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="c4m" x1="8" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#dfe4ee"/><stop offset="100%" stop-color="#768195"/></linearGradient><mask id="c4cut"><rect width="64" height="64" fill="white"/><g transform="rotate(-22 29 35)"><rect x="13" y="0" width="3.8" height="64" fill="black"/><rect x="23" y="0" width="5.8" height="64" fill="black"/><rect x="35.5" y="0" width="3.6" height="64" fill="black"/></g><circle cx="49" cy="15" r="13" fill="black"/></mask></defs><circle cx="29" cy="35" r="25.5" fill="url(#c4m)" mask="url(#c4cut)"/><circle cx="49" cy="15" r="8.8" fill="${color}"/></svg>`;
+    const href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    let link = document.querySelector('link[rel="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      document.head.appendChild(link);
+    }
+    link.href = href;
+  }
+
   function applyTheme(id, notify = true) {
     const t = getTheme(id);
     if (!t) return null;
     const isLight = document.documentElement.dataset.mode === "light";
     const root = document.documentElement;
     const lightAcc = isLight && LIGHT_ACCENTS[t.id];
+    const resolvedAccent = lightAcc ? lightAcc.accent : t.accent;
     root.style.setProperty("--bg", isLight ? "#e5e7ec" : "#07080a");
     root.style.setProperty("--bg-core", isLight ? "#dfe2e8" : "#101218");
-    root.style.setProperty("--accent", lightAcc ? lightAcc.accent : t.accent);
+    root.style.setProperty("--accent", resolvedAccent);
     root.style.setProperty("--accent-rgb", lightAcc ? lightAcc.accentRgb : t.accentRgb);
     root.dataset.element = t.id;
+    updateFavicon(resolvedAccent);
     try {
       localStorage.setItem(KEY, t.id);
     } catch (_) {}
