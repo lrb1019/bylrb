@@ -1,5 +1,4 @@
 // Bylrb 元素周期体系：全站唯一数据源
-// 周期表 (table.html) 会自动从以下 5 大主板块汇总生成元素，无需重复维护两份数据。
 window.PERIODIC_DATA = {
   brand: "Bylrb",
   themes: [
@@ -347,7 +346,7 @@ window.PERIODIC_DATA = {
       title: "自动生成的周期表索引",
       status: "已上线",
       desc: "不再手写第二份重复清单，直接从手记、瞬态、作品、收藏与档案实时汇总成表。",
-      url: "./table.html"
+      url: ""
     },
     {
       code: "Wk-03",
